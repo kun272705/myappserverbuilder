@@ -10,11 +10,11 @@ if [[ -d src/ ]]; then
 
 	if [[ "${MODE:-development}" == production ]]; then
 
-		javac src/com/mycompany/mywebappserver/MyWebAppServer.java -source-path src/ -cp "dst/lib/*" -d dst/lib/
+		javac src/com/mycompany/mywebappserver/MyWebAppServer.java --source-path src/ -cp "dst/lib/*" -d dst/lib/
 
 	else
 
-		javac src/com/mycompany/mywebappserver/MyWebAppServer.java -source-path src/ -cp "dst/lib/*" -d dst/lib/ -g
+		javac src/com/mycompany/mywebappserver/MyWebAppServer.java --source-path src/ -cp "dst/lib/*" -d dst/lib/ -g
  
 	fi
 
