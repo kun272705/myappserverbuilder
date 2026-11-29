@@ -8,21 +8,32 @@ if [[ -d src/ ]]; then
 
 	mkdir -p dst/lib/
 
+	version=$(grep -e "<version>.*</version>" -m 1 -o pom.xml | sed -e "s/<version>//g" -e "s/<\/version>//g")
+
 	if [[ "${MODE:-development}" == production ]]; then
 
 		javac src/com/mycompany/mywebappserver/MyWebAppServer.java --source-path src/ -cp "dst/lib/*" -d dst/lib/
 
+		cp src/logback.xml dst/lib/logback.xml
+
 	else
 
 		javac src/com/mycompany/mywebappserver/MyWebAppServer.java --source-path src/ -cp "dst/lib/*" -d dst/lib/ -g
- 
+
 	fi
 
-	version=$(grep -e "<version>.*</version>" -m 1 -o pom.xml | sed -e "s/<version>//g" -e "s/<\/version>//g")
+	if [[ "${MODE:-development}" == production ]]; then
 
-	jar cf "dst/lib/mywebappserver-${version}.jar" -C dst/lib/ com/
+		jar cf "dst/lib/mywebappserver-${version}.jar" -C dst/lib/ com/ -C dst/lib/ logback.xml
+
+	else
+
+		jar cf "dst/lib/mywebappserver-${version}.jar" -C dst/lib/ com/
+
+	fi
 
 	rm -r dst/lib/com/
+	rm -f dst/lib/logback.xml
 
 fi
 
