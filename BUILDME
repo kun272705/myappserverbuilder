@@ -33,6 +33,7 @@ if [[ -d src/ ]]; then
 	fi
 
 	rm -r dst/lib/com/
+
 	rm -f dst/lib/logback.xml
 
 fi
