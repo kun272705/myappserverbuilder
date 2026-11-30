@@ -26,7 +26,7 @@ if [[ -d src/ ]]; then
 
 	rm -r dst/lib/com/
 
-	rm -f dst/lib/logback.xml
+	rm dst/lib/logback.xml
 
 fi
 
