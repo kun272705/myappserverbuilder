@@ -6,13 +6,13 @@
 
     <rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
 
-      <fileNamePattern>/var/log/mywebappserver/mywebappserver.log-%date{yyyyMMdd}</fileNamePattern>
+      <fileNamePattern>/var/log/mywebappserver/mywebappserver.log-%d{yyyyMMdd}</fileNamePattern>
 
     </rollingPolicy>
 
     <encoder>
 
-      <pattern>%date{STRICT} %-5level [%thread] %logger - %message%n</pattern>
+      <pattern>%d{STRICT} %-5level [%thread] %logger - %message%n</pattern>
 
     </encoder>
 
