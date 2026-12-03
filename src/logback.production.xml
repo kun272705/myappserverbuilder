@@ -6,7 +6,7 @@
 
     <rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
 
-      <fileNamePattern>/var/log/mywebappserver/mywebappserver.log-%d{yyyy-MM-dd}</fileNamePattern>
+      <fileNamePattern>/var/log/mywebappserver/mywebappserver.log-%d{yyyyMMdd}</fileNamePattern>
 
     </rollingPolicy>
 
