@@ -4,7 +4,7 @@
 
     <encoder>
 
-      <pattern>%d{STRICT} %-5level [%thread] %logger - %message%n</pattern>
+      <pattern>%d %-5level [%thread] %logger - %message%n</pattern>
 
     </encoder>
 
