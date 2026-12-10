@@ -35,7 +35,7 @@ public class MyAppServer {
 
     } catch (Exception e) {
 
-      logger.warn(e.getMessage(), e);
+      logger.error(e.getMessage(), e);
 
     }
 
