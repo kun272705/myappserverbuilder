@@ -3,11 +3,36 @@ package com.mycompany.myappserver;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import io.netty.bootstrap.ServerBootstrap;
+import io.netty.channel.ChannelFuture;
+import io.netty.channel.epoll.EpollIoHandler;
+import io.netty.channel.epoll.EpollServerSocketChannel;
+import io.netty.channel.EventLoopGroup;
+import io.netty.channel.MultiThreadIoEventLoopGroup;
+
 public class MyAppServer {
 
   static final Logger logger = LoggerFactory.getLogger(MyAppServer.class);
 
-  public static void main(String[] args) {
+  public static void main(String[] args) throws Exception {
+
+    String appRoot = args[0];
+
+    String inetAddr = args[1];
+    int inetPort = Integer.parseInt(args[2]);
+
+    EventLoopGroup eventLoopGroup = new MultiThreadIoEventLoopGroup(EpollIoHandler.newFactory());
+
+    MyChannelInitializer myChannelInitializer = new MyChannelInitializer(appRoot);
+
+    ServerBootstrap serverBootstrap = new ServerBootstrap();
+    serverBootstrap.group(eventLoopGroup).channel(EpollServerSocketChannel.class);
+    serverBootstrap.childHandler(myChannelInitializer);
+
+    ChannelFuture channelFuture = serverBootstrap.bind(inetAddr, inetPort).sync();
+    channelFuture.channel().closeFuture().sync();
+
+    eventLoopGroup.shutdownGracefully();
 
   }
 
