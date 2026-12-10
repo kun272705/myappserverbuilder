@@ -14,7 +14,7 @@ public class MyAppServer {
 
   static final Logger logger = LoggerFactory.getLogger(MyAppServer.class);
 
-  public static void main(String[] args) throws Exception {
+  public static void main(String[] args) {
 
     String appRoot = args[0];
 
@@ -29,8 +29,15 @@ public class MyAppServer {
     serverBootstrap.group(eventLoopGroup).channel(EpollServerSocketChannel.class);
     serverBootstrap.childHandler(myChannelInitializer);
 
-    ChannelFuture channelFuture = serverBootstrap.bind(inetAddr, inetPort).sync();
-    channelFuture.channel().closeFuture().sync();
+    try {
+
+      serverBootstrap.bind(inetAddr, inetPort).sync().channel().closeFuture().sync();
+
+    } catch (Exception e) {
+
+      logger.warn(e.getMessage(), e);
+
+    }
 
     eventLoopGroup.shutdownGracefully();
 
