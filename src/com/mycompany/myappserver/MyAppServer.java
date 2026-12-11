@@ -4,6 +4,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import io.netty.bootstrap.ServerBootstrap;
+import io.netty.channel.ChannelInitializer;
 import io.netty.channel.epoll.EpollIoHandler;
 import io.netty.channel.epoll.EpollServerSocketChannel;
 import io.netty.channel.EventLoopGroup;
@@ -22,7 +23,18 @@ public class MyAppServer {
 
     EventLoopGroup eventLoopGroup = new MultiThreadIoEventLoopGroup(EpollIoHandler.newFactory());
 
-    MyChannelInitializer myChannelInitializer = new MyChannelInitializer(appRoot);
+    Runtime.getRuntime().addShutdownHook(new Thread() {
+
+      @Override
+      public void run() {
+
+        eventLoopGroup.shutdownGracefully();
+
+      }
+
+    });
+
+    ChannelInitializer channelInitializer = new MyChannelInitializer(appRoot);
 
     ServerBootstrap serverBootstrap = new ServerBootstrap();
     serverBootstrap.group(eventLoopGroup).channel(EpollServerSocketChannel.class);
@@ -36,9 +48,11 @@ public class MyAppServer {
 
       logger.error(e.getMessage(), e);
 
-    }
+    } finally {
 
-    eventLoopGroup.shutdownGracefully();
+      eventLoopGroup.shutdownGracefully();
+
+    }
 
   }
 
