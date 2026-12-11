@@ -36,11 +36,9 @@ public class MyAppServer {
 
       logger.error(e.getMessage(), e);
 
-    } finally {
-
-      eventLoopGroup.shutdownGracefully();
-
     }
+
+    eventLoopGroup.shutdownGracefully();
 
   }
 

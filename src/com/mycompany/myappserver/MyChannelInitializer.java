@@ -14,7 +14,9 @@ public class MyChannelInitializer extends ChannelInitializer<SocketChannel> {
   }
 
   @Override
-  public void initChannel(SocketChannel socketChannel) {
+  public void initChannel(SocketChannel channel) throws Exception {
+
+    ChannelPipeline pipeline = channel.pipeline();
   
   }
 
