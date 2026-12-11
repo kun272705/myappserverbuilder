@@ -34,7 +34,7 @@ public class MyAppServer {
 
     });
 
-    ChannelInitializer channelInitializer = new MyChannelInitializer(appRoot);
+    ChannelInitializer myChannelInitializer = new MyChannelInitializer(appRoot);
 
     ServerBootstrap serverBootstrap = new ServerBootstrap();
     serverBootstrap.group(eventLoopGroup).channel(EpollServerSocketChannel.class);
