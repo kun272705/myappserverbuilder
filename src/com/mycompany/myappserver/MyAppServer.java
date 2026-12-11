@@ -28,7 +28,7 @@ public class MyAppServer {
       @Override
       public void run() {
 
-        logger.warn("Shutting down MyAppServer");
+        logger.warn("Stopping MyAppServer");
         eventLoopGroup.shutdownGracefully();
 
       }
@@ -43,7 +43,7 @@ public class MyAppServer {
 
     try {
 
-      logger.warn("Starting up MyAppServer");
+      logger.warn("Starting MyAppServer");
       serverBootstrap.bind(inetAddr, inetPort).sync().channel().closeFuture().sync();
 
     } catch (Exception e) {
