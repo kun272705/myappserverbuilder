@@ -8,14 +8,14 @@ import io.netty.channel.socket.SocketChannel;
 
 public class MyChannelInitializer extends ChannelInitializer<SocketChannel> {
 
-  static final Logger logger = LoggerFactory.getLogger(MyChannelInitializer.class);
+  static Logger logger = LoggerFactory.getLogger(MyChannelInitializer.class);
 
   public MyChannelInitializer(String appRoot) {
 
   }
 
   @Override
-  public void initChannel(SocketChannel socketChannel) throws Exception {
+  public void initChannel(SocketChannel channel) throws Exception {
 
   }
 

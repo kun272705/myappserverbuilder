@@ -12,7 +12,7 @@ import io.netty.channel.MultiThreadIoEventLoopGroup;
 
 public class MyAppServer {
 
-  static final Logger logger = LoggerFactory.getLogger(MyAppServer.class);
+  static Logger logger = LoggerFactory.getLogger(MyAppServer.class);
 
   public static void main(String[] args) {
 
@@ -30,7 +30,7 @@ public class MyAppServer {
 
         if (!eventLoopGroup.isShuttingDown()) {
 
-          logger.warn("Gracefully shutting down MyAppServer");
+          logger.info("Gracefully shutting down MyAppServer");
           eventLoopGroup.shutdownGracefully();
 
         }
@@ -39,15 +39,13 @@ public class MyAppServer {
 
     });
 
-    ChannelInitializer myChannelInitializer = new MyChannelInitializer(appRoot);
-
     ServerBootstrap serverBootstrap = new ServerBootstrap();
     serverBootstrap.group(eventLoopGroup).channel(EpollServerSocketChannel.class);
-    serverBootstrap.childHandler(myChannelInitializer);
+    serverBootstrap.childHandler(new MyChannelInitializer(appRoot));
 
     try {
 
-      logger.warn("Starting MyAppServer");
+      logger.info("Starting MyAppServer");
       serverBootstrap.bind(inetAddr, inetPort).sync().channel().closeFuture().sync();
 
     } catch (Exception e) {
@@ -56,7 +54,7 @@ public class MyAppServer {
 
     }
 
-    logger.warn("Gracefully shutting down MyAppServer");
+    logger.info("Gracefully shutting down MyAppServer");
     eventLoopGroup.shutdownGracefully();
 
   }
