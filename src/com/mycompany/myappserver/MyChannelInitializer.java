@@ -20,31 +20,6 @@ public class MyChannelInitializer extends ChannelInitializer<SocketChannel> {
 
   static Logger logger = LoggerFactory.getLogger(MyChannelInitializer.class);
 
-  static UpgradeCodecFactory upgradeCodecFactory = new UpgradeCodecFactory() {
-
-    @Override
-    public UpgradeCodec newUpgradeCodec(CharSequence protocol) {
-
-      if (AsciiString.contentEquals(Http2CodecUtil.HTTP_UPGRADE_PROTOCOL_NAME, protocol)) {
-
-        Http2FrameCodec http2FrameCodec = Http2FrameCodecBuilder.forServer().build();
-
-        Http2MultiplexHandler http2MultiplexHandler = new Http2MultiplexHandler(new MyInboundStreamHandler());
-
-        Http2ServerUpgradeCodec http2ServerUpgradeCodec = new Http2ServerUpgradeCodec(http2FrameCodec, http2MultiplexHandler);
-
-        return http2ServerUpgradeCodec;
-
-      } else {
-
-        return null;
-
-      }
-
-    }
-
-  };
-
   public MyChannelInitializer(String appRoot) {
 
   }
@@ -53,6 +28,29 @@ public class MyChannelInitializer extends ChannelInitializer<SocketChannel> {
   public void initChannel(SocketChannel socketChannel) throws Exception {
 
     HttpServerCodec httpServerCodec = new HttpServerCodec();
+
+    UpgradeCodecFactory upgradeCodecFactory = new UpgradeCodecFactory() {
+
+      @Override
+      public UpgradeCodec newUpgradeCodec(CharSequence protocol) {
+
+        if (AsciiString.contentEquals(Http2CodecUtil.HTTP_UPGRADE_PROTOCOL_NAME, protocol)) {
+
+          Http2FrameCodec http2FrameCodec = Http2FrameCodecBuilder.forServer().build();
+          Http2MultiplexHandler http2MultiplexHandler = new Http2MultiplexHandler(new MyInboundStreamHandler());
+          Http2ServerUpgradeCodec http2ServerUpgradeCodec = new Http2ServerUpgradeCodec(http2FrameCodec, http2MultiplexHandler);
+
+          return http2ServerUpgradeCodec;
+
+        } else {
+
+          return null;
+
+        }
+
+      }
+
+    };
 
     HttpServerUpgradeHandler httpServerUpgradeHandler = new HttpServerUpgradeHandler(httpServerCodec, upgradeCodecFactory);
 
