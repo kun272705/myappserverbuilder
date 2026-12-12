@@ -28,8 +28,12 @@ public class MyAppServer {
       @Override
       public void run() {
 
-        logger.warn("Stopping MyAppServer");
-        eventLoopGroup.shutdownGracefully();
+        if (!eventLoopGroup.isShuttingDown()) {
+
+          logger.warn("Stopping MyAppServer");
+          eventLoopGroup.shutdownGracefully();
+
+        }
 
       }
 
@@ -52,6 +56,7 @@ public class MyAppServer {
 
     }
 
+    logger.warn("Stopping MyAppServer");
     eventLoopGroup.shutdownGracefully();
 
   }
