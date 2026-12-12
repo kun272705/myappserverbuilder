@@ -10,11 +10,7 @@ public class MyChannelInitializer extends ChannelInitializer<SocketChannel> {
 
   static final Logger logger = LoggerFactory.getLogger(MyChannelInitializer.class);
 
-  String appRoot;
-
   public MyChannelInitializer(String appRoot) {
-
-    appRoot = appRoot;
 
   }
 
