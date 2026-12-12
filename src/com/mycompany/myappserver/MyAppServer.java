@@ -30,7 +30,7 @@ public class MyAppServer {
 
         if (!eventLoopGroup.isShuttingDown()) {
 
-          logger.warn("Stopping MyAppServer");
+          logger.warn("Gracefully shutting down MyAppServer");
           eventLoopGroup.shutdownGracefully();
 
         }
@@ -56,7 +56,7 @@ public class MyAppServer {
 
     }
 
-    logger.warn("Stopping MyAppServer");
+    logger.warn("Gracefully shutting down MyAppServer");
     eventLoopGroup.shutdownGracefully();
 
   }
